@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - Brew & Bloom</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f8f5f2;
+            color: #333;
+        }
+
+        header {
+            background: #c8a97e;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #c8a97e;
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #c8a97e;
+            border: none;
+            padding: 12px;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #b8966d;
+        }
+
+        #msg {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📞 Contact Brew & Bloom</h1>
+        <p>We’d love to hear from you</p>
+    </header>
+
+    <div class="container">
+
+        <div class="contact-info">
+            <h2>Visit Us</h2>
+            <p>📍 Vadodara, Gujarat</p>
+            <p>📧 brewandbloom@gmail.com</p>
+            <p>📱 +91 98765 43210</p>
+        </div>
+
+        <h2>Send a Message</h2>
+
+        <input type="text" id="name" placeholder="Your Name" oninput="validname()">
+        <input type="email" id="email" placeholder="Your Email">
+        <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+
+        <button onclick="sendMessage()">Send Message</button>
+
+        <p id="msg"></p>
+
+    </div>
+
+    <script>
+        function sendMessage() {
+
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var message = document.getElementById("message").value.trim();
+            var msg = document.getElementById("msg");
+
+            if (name === "" || email === "" || message === "") {
+                msg.innerText = "Please fill all fields.";
+                msg.style.color = "red";
+                return;
+            }
+
+            if (email.indexOf("@") === -1) {
+                msg.innerText = "Enter a valid email.";
+                msg.style.color = "red";
+                return;
+            }
+
+            if (name.length < 2) {
+                msg.innerText = "Name must be at least 2 characters.";
+                msg.style.color = "red";
+                return;
+            }
+
+            msg.innerText = "Thanks " + name + "! We'll contact you soon.";
+            msg.style.color = "#c8a97e";
+
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("message").value = "";
+
+            function validname() {
+                let nameinput = document.getElementById("name").value;
+                let pattern = /^[a-zA-Z\s]*$/;
+
+                if (!pattern.test(nameinput)) {
+                    alert("Enter your name without numbers or special characters.");
+                    document.getElementById("name").value = "";
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

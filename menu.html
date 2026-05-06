@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title> Menu</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f8f5f2;
+            color: #333;
+        }
+
+        header {
+            background: #c8a97e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-left: 20px;
+            color: #444;
+        }
+
+        .menu-section {
+            margin: 20px;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            width: 200px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            margin: 5px 0;
+        }
+
+        .price {
+            color: #c8a97e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🌿 Brew & Bloom</h1>
+        <p>Where coffee meets calm</p>
+    </header>
+
+    <div class="menu-section">
+        <h2>☕ Coffee</h2>
+        <div class="menu-grid" id="coffee"></div>
+    </div>
+
+    <div class="menu-section">
+        <h2>🍵 Teas</h2>
+        <div class="menu-grid" id="tea"></div>
+    </div>
+
+    <div class="menu-section">
+        <h2>🥐 Snacks</h2>
+        <div class="menu-grid" id="snacks"></div>
+    </div>
+
+    <div class="menu-section">
+        <h2>🍰 Desserts</h2>
+        <div class="menu-grid" id="desserts"></div>
+    </div>
+
+    <script>
+        var menu = {
+            coffee: [
+                { name: "Espresso", price: "₹110" },
+                { name: "Cappuccino", price: "₹160" },
+                { name: "Latte", price: "₹170" },
+                { name: "Mocha", price: "₹190" }
+            ],
+            tea: [
+                { name: "Rose Tea", price: "₹140" },
+                { name: "Matcha Latte", price: "₹190" },
+                { name: "Chamomile Tea", price: "₹150" }
+            ],
+            snacks: [
+                { name: "Croissant", price: "₹120" },
+                { name: "Veg Sandwich", price: "₹150" },
+                { name: "Garlic Bread", price: "₹140" }
+            ],
+            desserts: [
+                { name: "Chocolate Cake", price: "₹160" },
+                { name: "Cheesecake", price: "₹200" },
+                { name: "Brownie", price: "₹180" }
+            ]
+        };
+
+        function render(category, id) {
+            var container = document.getElementById(id);
+
+            for (var i = 0; i < category.length; i++) {
+                var card = document.createElement("div");
+                card.className = "card";
+
+                card.innerHTML =
+                    "<h3>" + category[i].name + "</h3>" +
+                    "<div class='price'>" + category[i].price + "</div>";
+
+                container.appendChild(card);
+            }
+        }
+
+        render(menu.coffee, "coffee");
+        render(menu.tea, "tea");
+        render(menu.snacks, "snacks");
+        render(menu.desserts, "desserts");
+    </script>
+
+</body>
+
+</html>
